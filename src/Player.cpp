@@ -2,8 +2,8 @@
 
 void Player::loadSprite()
 {
-    load_sprite.setImagePath("ships/purple.png");
-    this->player_sprite_ = load_sprite.getSprite();
+    templateMethod("ships/purple.png");
+    this->player_sprite_ = getSprite();
 }
 
 void Player::setPlayerShape()
