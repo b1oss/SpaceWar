@@ -1,16 +1,10 @@
 #include "Background.h"
 
-void Background::setTexture(std::string _image_dir)
+void Background::loadSprite()
 {
-    // assets\images\maps\245.png
-    if (!this->background_texture_.loadFromFile(_image_dir))
-        printf("ERROR::BACKGROUND::INITTEXTURE::Could not load texture file.\n");
-}
+    templateMethod(image_path);
 
-void Background::setSprite()
-{
-    this->background_sprite = new sf::Sprite(this->background_texture_);
-    this->background_sprite->setScale({ 1.5f, 1.5f });
+    this->background_sprite = getSprite();
 }
 
 void Background::renderBackground(sf::RenderTarget &_target)
@@ -40,12 +34,8 @@ sf::FloatRect Background::getBackgroundGlobalBounds() const
 
 Background::Background(std::string _image_dir)
 {
-    this->setTexture(_image_dir);
-    this->setSprite();
+    image_path = _image_dir;
+    loadSprite();
 }
 
-Background::~Background()
-{
-    delete this->background_sprite;
-    this->background_sprite = nullptr;
-}
+Background::~Background() { }

@@ -7,10 +7,15 @@
 class SpriteLoader {
 public:
     SpriteLoader();
-    void setImagePath(std::string _image_path);
-    sf::Sprite* getSprite();
     ~SpriteLoader();
+
+    void templateMethod(std::string _image_path);
+    void templateMethod(sf::Texture* _custom_texture);
+    sf::Sprite* getSprite();
+    virtual void loadSprite() = 0;
+
 private:
+    void setImagePath(std::string _image_path);
     void initTexture();
     void initSprite();
     // void initCollisionShape();

@@ -6,7 +6,7 @@
 
 #include "SpriteLoader.h"
 
-class Player
+class Player : public SpriteLoader
 {
 private:
     sf::Sprite* player_sprite_;
@@ -22,7 +22,7 @@ private:
 
     bool is_player_alive_;
 
-    SpriteLoader load_sprite;
+    // SpriteLoader load_sprite;
 
     void loadSprite();
 

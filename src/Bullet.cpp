@@ -1,11 +1,20 @@
 #include "Bullet.h"
 
-Bullet::Bullet() { }
+void Bullet::loadSprite()
+{
+    templateMethod(&bullet_texture);
+
+    this->bullet_sprite_ = getSprite();
+}
+
+// Bullet::Bullet() {}
 
 Bullet::Bullet(sf::Texture* _texture, float _position_x, float _position_y, float _angle_degrees)
 {
-    this->bullet_sprite_ = new sf::Sprite(*_texture);
-    
+    // counter++;
+    this->bullet_texture = *_texture;
+    loadSprite();
+    // std::cout << "Sprite loaded, " << counter << " .\n";
     this->bullet_sprite_->setTextureRect(sf::IntRect({6,5}, {3,5}));
     this->bullet_sprite_->setScale({ 4.f, 4.f });
     sf::FloatRect sprite_bounds = this->bullet_sprite_->getLocalBounds();
@@ -23,11 +32,7 @@ const sf::FloatRect Bullet::getBulletBounds() const
     return this->bullet_sprite_->getGlobalBounds();
 }
 
-Bullet::~Bullet()
-{
-    delete this->bullet_sprite_;
-    this->bullet_sprite_ = nullptr;
-}
+Bullet::~Bullet() { }
 
 void Bullet::bulletUpdate(const float _delta_time)
 {
