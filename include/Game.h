@@ -1,9 +1,9 @@
-#ifndef GAME_H
-#define GAME_H
+#pragma once
 
 #include <iostream>
 #include <thread>
 #include <string>
+#include <memory>
 #include <vector>
 #include <chrono>
 #include <cmath>
@@ -15,6 +15,7 @@
 #include "Background.h"
 #include "Bullet.h"
 #include "Enemy.h"
+// #include "Shield.h" // TODO
 
 enum Game_Status
 {
@@ -65,6 +66,7 @@ private:
     sf::Sound* background_music_;
 
     Player* player_;
+    // std::unique_ptr<Shield> shield;
 
     Background* background_;
 	Background* background_menu_;
@@ -128,6 +130,7 @@ private:
 
     // Game Over
     void gameOverRender();
+    void deleteInGameObjects();
     
     // Setters & Getters Private
     void setGameStatus(Game_Status _game_status);
@@ -153,4 +156,3 @@ public:
     void render();
     void renderGUI();
 };
-#endif

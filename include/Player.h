@@ -1,8 +1,15 @@
-#ifndef PLAYER_H
-#define PLAYER_H
+#pragma once
 
 #include <iostream>
 #include <SFML/Graphics.hpp>
+
+enum PlayerStatus {
+    Alive,
+    Visible,
+    Shielded,
+    DamageMultiplied,
+    Death
+};
 
 class Player
 {
@@ -44,5 +51,3 @@ public:
     void update();
     void render(sf::RenderTarget& target);
 };
-
-#endif
