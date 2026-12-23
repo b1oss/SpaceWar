@@ -3,15 +3,15 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 
-class Background
+#include "SpriteLoader.h"
+
+class Background : public SpriteLoader
 {
 private:
-    sf::Texture background_texture_;
+    std::string image_path;
     sf::Sprite* background_sprite;
 
-    void setTexture(std::string _image_dir);
-    void setSprite();
-
+    void loadSprite();
 public:
     void renderBackground(sf::RenderTarget& _target);
 	void setBackgroundPosition(float _x, float _y);

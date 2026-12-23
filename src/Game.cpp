@@ -24,7 +24,7 @@ void Game::initMainMenu()
 void Game::initMainMenuBackground()
 {
     // assets/images/maps/Nebula.jpg
-	this->background_menu_ = new Background("assets/images/maps/Nebula.jpg");
+	this->background_menu_ = new Background("maps/Nebula.jpg");
 	this->background_menu_->setBackgroundPosition(0.f, 0.f);
 	this->background_menu_->setBackgroundScale(1.5f, 1.5f);
 }
@@ -32,7 +32,7 @@ void Game::initMainMenuBackground()
 void Game::initTitle()
 {
     // assets/images/maps/Title.png
-	this->title_main_screen_ = new Background("assets/images/maps/Title.png");
+	this->title_main_screen_ = new Background("maps/Title.png");
 	this->title_main_screen_->setBackgroundOrigin();
 	this->title_main_screen_->setBackgroundScale(0.9f, 0.9f);
     this->title_main_screen_->setBackgroundPosition((static_cast<float>(this->window_->getSize().x) / 2.f) + (title_main_screen_->getBackgroundGlobalBounds().getCenter().x / 2.f), 
@@ -74,7 +74,7 @@ void Game::setDeltaTime()
 void Game::initBackgrounds()
 {
 	// assets/images/maps/245.png
-	this->background_ = new Background("assets/images/maps/245.png");
+	this->background_ = new Background("maps/245.png");
 	this->background_->setBackgroundPosition(0.f, 0.f);
 	this->background_->setBackgroundScale(1.5f, 1.5f);
 }
@@ -220,7 +220,7 @@ void Game::pauseMenuUpdate()
 void Game::pauseBackground()
 {
     // assets/images/maps/pause_screen.png
-    this->pause_blur_screen_ = new Background("assets/images/maps/pause_screen.png");
+    this->pause_blur_screen_ = new Background("maps/pause_screen.png");
     this->pause_blur_screen_->setBackgroundPosition(0.f, 0.f);
 }
 

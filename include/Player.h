@@ -12,10 +12,12 @@ enum PlayerStatus {
 };
 
 class Player
+#include "SpriteLoader.h"
+
+class Player : public SpriteLoader
 {
 private:
     sf::Sprite* player_sprite_;
-    sf::Texture player_texture_;
     
     // Ship Shape
 	sf::ConvexShape ship_shape_;
@@ -28,10 +30,13 @@ private:
 
     bool is_player_alive_;
 
+    // SpriteLoader load_sprite;
+
+    void loadSprite();
+
     // Private Functions
 	void setPlayerShape();
-    void initTexture();
-    void initSprite();
+    void configSprite();
     void initVariables();
 public:
     Player(/* args */);

@@ -9,19 +9,10 @@ void Enemy::initVariables()
     this->is_alive_ = true;
 }
 
-void Enemy::initTexture()
+void Enemy::configInitSprite(float _pos_x, float _pos_y)
 {
-    // assets\images\enemies\alien_blue.png
-    if (!this->enemy_texture_.loadFromFile("assets/images/enemies/alien_blue.png"))
-        printf("ERROR::ENEMY::INITTEXTURE::Could not load texture file.\n");
-}
-
-void Enemy::initSprite(float _pos_x, float _pos_y)
-{
-    this->enemy_sprite_ = new sf::Sprite(enemy_texture_);
     enemy_sprite_->setPosition({_pos_x, _pos_y});
     enemy_sprite_->setScale({4.f, 4.f});
-    // enemy_sprite_->setOrigin({200.f, 200.f});
 }
 
 void Enemy::initShape(float _pos_x, float _pos_y)
@@ -29,6 +20,12 @@ void Enemy::initShape(float _pos_x, float _pos_y)
     this->shape_.setRadius(20.f);
     this->shape_.setPosition({_pos_x, _pos_y});
     this->shape_.setScale({1.6f, 1.f});
+}
+
+void Enemy::loadSprite()
+{
+    templateMethod("enemies/alien_blue.png");
+    this->enemy_sprite_ = getSprite();
 }
 
 sf::FloatRect Enemy::getShapeBounds() const
@@ -62,13 +59,9 @@ Enemy::Enemy(float _pos_x, float _pos_y, sf::Vector2f _direction)
 {
     this->direction = _direction;
     initVariables();
-    initTexture();
-    initSprite(_pos_x, _pos_y);
+    loadSprite();
+    configInitSprite(_pos_x, _pos_y);
     initShape(_pos_x, _pos_y);
 }
 
-Enemy::~Enemy()
-{
-    delete this->enemy_sprite_;
-    this->enemy_sprite_ = nullptr;
-}
+Enemy::~Enemy() { }

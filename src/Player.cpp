@@ -1,5 +1,11 @@
 #include "Player.h"
 
+void Player::loadSprite()
+{
+    templateMethod("ships/purple.png");
+    this->player_sprite_ = getSprite();
+}
+
 void Player::setPlayerShape()
 {
 	this->ship_shape_.setPointCount(6);
@@ -13,20 +19,12 @@ void Player::setPlayerShape()
 	this->ship_shape_.setScale({ 3.5f, 3.5f });
 }
 
-void Player::initTexture()
+void Player::configSprite()
 {
-    // assets\images\ships\purple.png
-    if (!this->player_texture_.loadFromFile("assets/images/ships/purple.png"))
-        printf("ERROR::PLAYER::INITTEXTURE::Could not load texture file.\n");
-}
-
-void Player::initSprite()
-{
-    this->player_sprite_ = new sf::Sprite(this->player_texture_);
-    this->player_sprite_->setPosition({550.f, 530.f});
-    this->player_sprite_->setScale({4.f, 4.f});
-	this->ship_shape_.setOrigin(this->player_sprite_->getLocalBounds().getCenter());
-    this->player_sprite_->setOrigin({this->player_sprite_->getLocalBounds().getCenter()});
+    player_sprite_->setPosition({550.f, 530.f});
+    player_sprite_->setScale({4.f, 4.f});
+	ship_shape_.setOrigin(player_sprite_->getLocalBounds().getCenter());
+    player_sprite_->setOrigin({player_sprite_->getLocalBounds().getCenter()});
 }
 
 void Player::initVariables()
@@ -40,16 +38,17 @@ void Player::initVariables()
 // �and� 
 Player::Player()
 {
+    loadSprite();
 	this->setPlayerShape();
     this->initVariables();
-    this->initTexture();
-    this->initSprite();
+    // this->initTexture();
+    this->configSprite();
 }
 
 Player::~Player()
 {
-    delete this->player_sprite_;
-    this->player_sprite_ = nullptr;
+    // delete this->player_sprite_;
+    // this->player_sprite_ = nullptr;
 }
 
 void Player::setPlayerPosition(const sf::Vector2f _pos)

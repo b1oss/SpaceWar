@@ -4,21 +4,28 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 
-class Bullet
+#include "SpriteLoader.h"
+
+// static int counter = 0;
+
+class Bullet : SpriteLoader
 {
 private:
-    // sf::Texture* bullet_texture_;
     sf::Sprite* bullet_sprite_;
+    sf::Texture bullet_texture;
     sf::Vector2f bullet_direction_;
 
     float bullet_speed_;
-/*     void setTexture();
-    void setSprite(); */
+
+    void loadSprite();
+
 public:
-    Bullet();
+    // Bullet();
     Bullet(sf::Texture* _texture, float _position_x, float _position_y, float _angle_degrees);
     const sf::FloatRect getBulletBounds() const;
     ~Bullet();
     void bulletUpdate(const float _delta_time);
     void bulletRender(sf::RenderTarget& _target);
 };
+
+#endif
