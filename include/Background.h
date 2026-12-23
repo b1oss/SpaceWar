@@ -1,6 +1,4 @@
-#ifndef BACKGROUND_H
-#define BACKGROUND_H
-
+#pragma once
 #include <iostream>
 #include <string>
 #include <SFML/Graphics.hpp>
@@ -23,5 +21,3 @@ public:
     Background(std::string _image_dir);
     ~Background();
 };
-
-#endif

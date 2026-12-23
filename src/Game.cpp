@@ -55,6 +55,7 @@ void Game::initTextures()
 {
     // assets\images\laser\projectiles.png
     this->bullet_texture_ = new sf::Texture("assets/images/laser/projectiles.png");
+    // this->bullet_texture_->loadFromFile("assets/images/laser/projectiles.png");
 }
 
 void Game::setDeltaTime()
@@ -293,7 +294,6 @@ void Game::playerMovement()
     }
 }
 
-// TODO: Implement game over
 void Game::initGameOverText()
 {
     this->game_over_text_ = new sf::Text(this->font_);
@@ -303,7 +303,7 @@ void Game::initGameOverText()
     this->game_over_text_->setOrigin(game_over_text_->getLocalBounds().getCenter());
     this->game_over_text_->setPosition({static_cast<float>(this->window_->getSize().x) / 2.f + (this->game_over_text_->getGlobalBounds().getCenter().x / 2.f),
                                         static_cast<float>(this->window_->getSize().y) / 2.f + (this->game_over_text_->getGlobalBounds().getCenter().y / 2.f) });
-    std::cout << "Game Over Initialized Correclty\n";
+    // std::cout << "Game Over Initialized Correclty\n";
 }
 
 void Game::gameOverRender()
@@ -311,6 +311,56 @@ void Game::gameOverRender()
     this->background_music_->stop();
     this->background_->renderBackground(*this->window_);
     this->window_->draw(*this->game_over_text_);
+}
+
+void Game::deleteInGameObjects()
+{
+    if (this->player_)
+    {
+        delete this->player_;
+        this->player_ = nullptr;
+    }
+
+    if (this->bullet_texture_)
+    {
+        delete this->bullet_texture_;
+        this->bullet_texture_ = nullptr;
+    }
+
+    for (auto *bullet : bullets_)
+    {
+        delete bullet;
+    }
+
+    for (auto* enemy : enemies_)
+    {
+        delete enemy;
+    }
+
+    if (enemies_killed_text_)
+    {
+        delete this->enemies_killed_text_;
+        this->enemies_killed_text_ = nullptr;
+    }
+
+	if (shoot_sound_)
+    {
+        delete this->shoot_sound_;
+        this->shoot_sound_ = nullptr;
+    }
+
+	if (explotion_sound_)
+    {
+        delete this->explotion_sound_;
+        this->explotion_sound_ = nullptr;
+    }
+
+	if (background_music_)
+    {
+        delete this->background_music_;
+        this->background_music_ = nullptr;
+    }
+
 }
 
 void Game::updateEnemies()
@@ -633,6 +683,7 @@ void Game::pollEvent()
             else if (getGameStatus() == GameOver && key_pressed->scancode == sf::Keyboard::Scancode::Enter)
             {
                 setGameStatus(GameOver);
+                deleteInGameObjects();
             }
         }
     }
@@ -663,6 +714,7 @@ void Game::render()
         this->pauseMenuRender(); break;
     case GameOver:
         this->gameOverRender(); break;
+
     }
 
     this->window_->display();
@@ -670,11 +722,10 @@ void Game::render()
 
 Game::~Game()
 {
-    delete this->window_;
-    this->window_ = nullptr;
+    // std::cout << "Start destructor\n";
 
-    delete this->video_mode_;
-    this->video_mode_ = nullptr;
+    delete this->player_explotes_sound;
+    this->player_explotes_sound = nullptr;
 
 	delete this->background_;
 	this->background_ = nullptr;
@@ -706,34 +757,10 @@ Game::~Game()
     delete this->game_over_text_;
     this->game_over_text_ = nullptr;
 
-    delete this->player_;
-    this->player_ = nullptr;
+    // std::cout << "Elements deletion\n";
+    delete this->window_;
+    this->window_ = nullptr;
 
-    delete this->bullet_texture_;
-    this->bullet_texture_ = nullptr;
-    
-    for (auto *bullet : bullets_)
-    {
-        delete bullet;
-    }
-
-    for (auto* enemy : enemies_)
-    {
-        delete enemy;
-    }
-
-    delete this->enemies_killed_text_;
-    this->enemies_killed_text_ = nullptr;
-
-	delete this->shoot_sound_;
-	this->shoot_sound_ = nullptr;
-
-	delete this->explotion_sound_;
-	this->explotion_sound_ = nullptr;
-
-    delete this->player_explotes_sound;
-    this->player_explotes_sound = nullptr;
-
-	delete this->background_music_;
-	this->background_music_ = nullptr;
+    delete this->video_mode_;
+    this->video_mode_ = nullptr;
 }

@@ -1,5 +1,4 @@
-#ifndef ENEMY_H
-#define ENEMY_H
+#pragma once
 
 #include <iostream>
 #include <random>
@@ -38,5 +37,3 @@ public:
     Enemy(float _pos_x, float _pos_y, sf::Vector2f _direction);
     ~Enemy();
 };
-
-#endif
