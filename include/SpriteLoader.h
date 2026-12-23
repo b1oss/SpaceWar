@@ -27,6 +27,6 @@ private:
     sf::Texture entity_texture;
     sf::Sprite* entity_sprite;
     sf::Shape* entity_shape;
- 
+
     std::string path_to_image;
 };

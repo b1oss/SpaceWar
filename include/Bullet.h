@@ -27,5 +27,3 @@ public:
     void bulletUpdate(const float _delta_time);
     void bulletRender(sf::RenderTarget& _target);
 };
-
-#endif

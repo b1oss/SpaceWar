@@ -3,22 +3,21 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
-enum PlayerStatus {
-    Alive,
-    Visible,
-    Shielded,
-    DamageMultiplied,
-    Death
-};
-
-class Player
 #include "SpriteLoader.h"
 
 class Player : public SpriteLoader
 {
+protected:
+    enum PlayerStatus {
+        Alive,
+        Visible,
+        Shielded,
+        DamageMultiplied,
+        Death
+    };
 private:
     sf::Sprite* player_sprite_;
-    
+
     // Ship Shape
 	sf::ConvexShape ship_shape_;
 
